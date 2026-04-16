@@ -1,0 +1,48 @@
+import { i as r } from "./chunk.window_UuUx4ot2.esm.js";
+function t(t, n) {
+  try {
+    const o = new r.URL(t).host.split(".").reverse(),
+      e = new r.URL(n).host.split(".").reverse();
+    for (let r = 0; r < Math.min(o.length, e.length); r++)
+      if (o[r] !== e[r]) return !1;
+    return !0;
+  } catch (r) {
+    return !1;
+  }
+}
+function n(r) {
+  return (
+    !("string" != typeof r || !r) && RegExp(/^[^@]+@[^@]+\.[^@]{2,}$/i).test(r)
+  );
+}
+function o(t) {
+  const n = new r.URL(t);
+  if (
+    ("localhost" === n.hostname || "127.0.0.1" === n.hostname) &&
+    "https:" !== n.protocol
+  )
+    throw new Error("using_localhost");
+  if ("https:" !== n.protocol) throw new Error("not_using_https");
+  if ("/" !== n.pathname) throw new Error("has_path");
+  if (n.hash) throw new Error("has_hash");
+  if (n.search) throw new Error("has_search");
+  return !0;
+}
+function e(t) {
+  try {
+    return "https:" === new r.URL(t).protocol;
+  } catch (r) {
+    return !1;
+  }
+}
+function s({ allowedOrigins: r, event: n, source: o }) {
+  return (
+    !!(function (r, t) {
+      return r.source === t;
+    })(n, o) &&
+    (!!r.some((r) => t(r, n.origin)) ||
+      (console.error("Origin mismatch for message event", n), !1))
+  );
+}
+export { s as a, n as b, t as c, e as i, o as v };
+//# sourceMappingURL=chunk.validators_COWpvBj6.esm.js.map
